@@ -178,7 +178,7 @@ function host(u){try{return new URL(u).host}catch(e){return u}}
 document.getElementById("byline").innerHTML=BYLINE.split(" · ").map(function(s){return '<span class="nw">'+esc(s)+'</span>'}).join(" · ");
 if(LINKEDIN){var li=document.getElementById("liBtn");li.href=LINKEDIN;li.hidden=false}
 document.getElementById("facts").innerHTML=
-  '<li><b>100%</b>live online</li><li><b>AI</b>at the core</li>';
+  '<li><b>Live</b>in production</li><li><b>AI</b>at the core</li>';
 document.getElementById("grid").innerHTML=APPS.map(function(a){
   var st=a.status||"live";
   return '<li><article class="card">'+
