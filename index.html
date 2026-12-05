@@ -94,12 +94,13 @@ h1{font-weight:800;font-size:clamp(2.6rem,8vw,5.6rem);letter-spacing:-.035em;max
 .foot p{color:var(--muted)}
 .foot a{color:var(--accent);font-weight:600;text-decoration:none}
 .foot a:hover{text-decoration:underline}
-.qr{display:flex;align-items:center;gap:1rem;background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:.75rem 1rem .75rem .75rem}
-.qr[hidden]{display:none}
-.qr-box{width:96px;height:96px;background:#fff;border-radius:.5rem;padding:6px;display:grid;place-items:center}
-.qr-box img,.qr-box svg{width:100%;height:100%;display:block}
-.qr small{display:block;color:var(--muted);font-size:.85rem;max-width:12rem}
-.qr b{display:block}
+.brand-line{color:var(--ink)!important;font-size:1.05rem}
+.brand-line b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.15rem}
+.sep{color:var(--line);margin:0 .35rem}
+.socials{list-style:none;margin:0;padding:0;display:flex;gap:.6rem}
+.socials a{display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:50%;background:var(--card);border:1px solid var(--line);color:var(--ink);transition:transform .2s,border-color .2s,color .2s}
+.socials a:hover{transform:translateY(-2px);border-color:var(--accent);color:var(--accent);text-decoration:none}
+.socials svg{width:1.2rem;height:1.2rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{.theme,.open svg{display:none}.hero{background:#fff;color:#000}.hero *{color:#000!important}.card{break-inside:avoid}}
 </style>
@@ -134,13 +135,17 @@ h1{font-weight:800;font-size:clamp(2.6rem,8vw,5.6rem);letter-spacing:-.035em;max
 <footer class="foot">
   <div class="wrap foot-in">
     <div>
-      <p>Built by the team behind <a href="https://www.ai2all.online/" target="_blank" rel="noopener">AI2ALL</a>, hands-on AI use case workshops.</p>
+      <p class="brand-line"><b>Kulluna</b> <span class="sep" aria-hidden="true">|</span> AI for all of us.</p>
       <p id="year"></p>
     </div>
-    <div class="qr" id="qr" hidden>
-      <div class="qr-box" id="qrBox" aria-hidden="true"></div>
-      <div><b>Scan to open</b><small>Share this page or add it to a printed CV.</small></div>
-    </div>
+    <ul class="socials" aria-label="Find me online">
+      <li><a id="lnkWeb" href="https://kulluna.ai2all.online/" target="_blank" rel="noopener" aria-label="Kulluna website" title="Kulluna website">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg></a></li>
+      <li><a id="lnkLi" href="https://www.linkedin.com/in/saleempc/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5M12 13c0-3 5-3 5 0v3"/></svg></a></li>
+      <li><a id="lnkIg" href="https://www.instagram.com/neximity_consultant/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></a></li>
+    </ul>
   </div>
 </footer>
 
@@ -199,18 +204,6 @@ document.getElementById("year").textContent="© "+new Date().getFullYear();
     try{localStorage.setItem("theme",next)}catch(e){}
   });
 })();
-</script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>
-<script>
-/* QR code of this page (for printed CVs); hidden if the library can't load */
-window.addEventListener("load",function(){
-  if(typeof qrcode!=="function")return;
-  try{
-    var q=qrcode(0,"M");q.addData(location.origin+location.pathname);q.make();
-    document.getElementById("qrBox").innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});
-    document.getElementById("qr").hidden=false;
-  }catch(e){}
-});
 </script>
 </body>
 </html>
